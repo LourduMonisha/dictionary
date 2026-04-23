@@ -1,0 +1,64 @@
+
+
+📘 Project Title: Dictionary Management System
+ Objective
+
+Build an application where users can:
+
+Search word meanings
+Add new words
+Update/delete words
+Store data in database
+💡 Project Type Options
+  Option 1 (Easy)
+Java + Swing (GUI)
+MongoDB or MySQL
+🔵 Option 2 (Better for Full Stack)
+Frontend: HTML, CSS, JS
+Backend: Java Servlets
+Database: MongoDB
+
+👉 I recommend Option 1 (Swing) if you want easy and fast completion.
+
+DictionaryApp/
+│
+├── src/
+│   ├── com.dictionary.ui/
+│   │   └── MainUI.java
+│   │
+│   ├── com.dictionary.dao/
+│   │   └── DictionaryDAO.java
+│   │
+│   ├── com.dictionary.model/
+│   │   └── Word.java
+│   │
+│   └── com.dictionary.util/
+│       └── DBConnection.java
+│
+├── lib/
+│   └── mongo-java-driver.jar
+│
+├── docs/
+│   ├── Project_Report.pdf
+│   ├── Screenshots/
+│   └── Internship_Diary.pdf
+│
+├── README.md
+└── run_instructions.txt
+🗄️ Sample Database (MongoDB)
+{
+  "word": "Java",
+  "meaning": "A programming language used to build applications"
+}
+🖥️ Basic Java Code (Search Example)
+public String searchWord(String word) {
+    MongoCollection<Document> collection = database.getCollection("dictionary");
+    Document query = new Document("word", word);
+    Document result = collection.find(query).first();
+
+    if (result != null) {
+        return result.getString("meaning");
+    } else {
+        return "Word not found";
+    }
+}
